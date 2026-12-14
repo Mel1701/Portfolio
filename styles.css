@@ -293,6 +293,48 @@ footer {
   height: 125px;
   object-fit: cover;
   border-radius: 10px;
+  cursor: zoom-in;
+}
+
+.image-modal {
+  position: relative;
+  width: fit-content;
+  max-width: 90vw;
+  max-height: 90vh;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.image-modal::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.image-modal-content {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 8px;
+}
+
+.image-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .arts-video {
