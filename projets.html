@@ -31,19 +31,19 @@
 
     <div class="project-grid">
       <div class="project-card">
-        <h3>Projet 1 — Site vitrine</h3>
+        <h3>Projet 1 : Site vitrine</h3>
         <p>Création d’un site vitrine pour une petite entreprise fictive, avec HTML, CSS.</p>
         <a href="entreprise.html" class="btn">Voir plus</a>
       </div>
 
       <div class="project-card">
-        <h3>Projet 2 — Site de présentation</h3>
+        <h3>Projet 2 : Site de présentation</h3>
         <p>Développement de mon tout premier site internet.</p>
         <a href="sig.html" class="btn">Voir plus</a>
       </div>
 
       <div class="project-card">
-        <h3>Projet 3 — PERSONNEL 2</h3>
+        <h3>Projet 3 : PERSONNEL 2</h3>
         <p>Développement d'une application de gestion du personnel.</p>
         <a href="personnel.html" class="btn">Voir plus</a>
       </div>
@@ -55,15 +55,16 @@
         <div class="arts-row">
           <div class="thumbnails">
             <img src="art1.jpg" alt="Projet artistique 1" class="thumb">
-            <img src="art2.jpg" alt="Projet artistique 2" class="thumb">
+            <img src="tableau.jpg" alt="Projet artistique 2" class="thumb">
             <img src="art3.jpg" alt="Projet artistique 3" class="thumb">
             <img src="asso1.jpg" alt="Association Les Lumières 1" class="thumb">
             <img src="asso2.jpg" alt="Association Les Lumières 2" class="thumb">
-            <img src="asso3.jpg" alt="Association Les Lumières 3" class="thumb">
+            <img src="comics.jpg" alt="Association Les Lumières 3" class="thumb">
             <img src="asso4.jpg" alt="Association Les Lumières 4" class="thumb">
             <img src="assoavant.jpg" alt="Association avant travaux" class="thumb">
             <img src="assoapres.jpg" alt="Association après travaux" class="thumb">
             <img src="atelier.jpg" alt="Atelier artistique" class="thumb">
+            <img src="digital.png" alt="Atelier artistique" class="thumb">
           </div>
 
           <video controls class="arts-video">
@@ -77,8 +78,45 @@
   </section>
 
   <footer>
-    <p>© 2025 Mel - Portfolio</p>
+    <p>© 2026 Mel - Portfolio</p>
   </footer>
+
+  <dialog class="image-modal" id="imageModal" aria-label="Photo agrandie">
+    <button type="button" class="image-modal-close" aria-label="Fermer">&times;</button>
+    <img src="" alt="" class="image-modal-content">
+  </dialog>
+
+  <script>
+    const imageModal = document.getElementById("imageModal");
+    const modalImage = imageModal.querySelector(".image-modal-content");
+
+    document.querySelectorAll(".thumb").forEach((thumbnail) => {
+      thumbnail.tabIndex = 0;
+      thumbnail.setAttribute("role", "button");
+      thumbnail.setAttribute("aria-label", `Voir en taille réelle : ${thumbnail.alt}`);
+
+      const openImage = () => {
+        modalImage.src = thumbnail.src;
+        modalImage.alt = thumbnail.alt;
+        imageModal.showModal();
+      };
+
+      thumbnail.addEventListener("click", openImage);
+      thumbnail.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openImage();
+        }
+      });
+    });
+
+    imageModal.querySelector(".image-modal-close").addEventListener("click", () => {
+      imageModal.close();
+    });
+    imageModal.addEventListener("click", (event) => {
+      if (event.target === imageModal) imageModal.close();
+    });
+  </script>
 </body>
 </html>
 
