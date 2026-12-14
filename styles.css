@@ -321,3 +321,119 @@ footer {
     height: 110px;
   }
 }
+
+.stage-page {
+  min-height: calc(100vh - 150px);
+  padding: 50px 30px;
+  background: linear-gradient(135deg, #fff 0%, #fff5f8 55%, #ffe4ec 100%);
+}
+
+.stage-card {
+  max-width: 1250px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #ffd1df;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(214, 51, 132, 0.12);
+}
+
+.stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px;
+  border-bottom: 1px solid #f2dce5;
+}
+
+.stage-page h1 {
+  margin: 6px 0 4px;
+  color: #c71585;
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+.stage-header p {
+  color: #777;
+}
+
+.stage-label {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffe4ec;
+  color: #d63384;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stage-document {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: linear-gradient(145deg, #fff 0%, #fff5f8 100%);
+}
+
+.stage-document h2 {
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.stage-document p {
+  margin-bottom: 20px;
+  color: #777;
+}
+
+.stage-document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.stage-view,
+.stage-document-actions .stage-download {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 2px solid #d63384;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.stage-view {
+  background: #d63384;
+  color: #fff;
+}
+
+.stage-document-actions .stage-download {
+  background: #fff;
+  color: #d63384;
+}
+
+@media (max-width: 700px) {
+  .stage-page {
+    padding: 30px 12px;
+  }
+
+  .stage-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px 20px;
+  }
+
+  .stage-document {
+    padding: 10px;
+  }
+
+  .stage-document iframe {
+    height: 65vh;
+    min-height: 430px;
+  }
+}
